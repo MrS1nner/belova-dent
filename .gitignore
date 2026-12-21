@@ -1,0 +1,41 @@
+# Архивы
+/reserve.zip
+*.zip
+*.7z
+*.tar.gz
+
+# Секреты и локальные настройки
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.token
+credentials*.json
+secrets.*
+.npmrc
+.netrc
+
+# Редакторы и ОС
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Временные файлы и результаты проверок
+*.log
+*.tmp
+*.bak
+.cache/
+tmp/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
