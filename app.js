@@ -8,6 +8,8 @@ const services=[
 ];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const drawer=$('drawer'), opener=$('menu');
+document.addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('keyboard-nav')},true);
+document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard-nav'),true);
 drawer.querySelectorAll('nav a').forEach((link,i)=>link.style.setProperty('--n',i));
 opener.onclick=()=>{
  drawer.showModal();
@@ -138,7 +140,7 @@ $('service').onchange=()=>{time=null;draw()};
 services.forEach(([title,min,price,description],i)=>{
  $('service').add(new Option(title,i));
  const a=document.createElement('a');a.href='#book';a.className='row';
- a.innerHTML='<span>0'+(i+1)+'</span><div><h3>'+title+'</h3><p>'+description+'</p></div><span>'+min+' мин</span><b>'+price+'</b><span class="circle">↗</span>';
+ a.innerHTML='<span>0'+(i+1)+'</span><div><h3>'+title+'</h3><p>'+description+'</p></div><span>'+min+' мин</span><b>'+price+'</b><span class="circle"><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></span>';
  a.onclick=()=>{$('service').selectedIndex=i;if(form.hidden)restart();else{time=null;draw()}};$('list').append(a);
 });
 function restart(){

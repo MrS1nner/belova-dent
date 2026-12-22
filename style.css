@@ -264,3 +264,10 @@ html:has(#drawer[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  #drawer::backdrop,#menu:before,#menu:after,#closeMenu:before,#closeMenu:after,summary:after{transition:none}
 }
+
+.cta .arrow,.outline .arrow,#drawer .cta .arrow,.circle .arrow{display:block;width:22px;height:22px;flex:none}
+html:not(.keyboard-nav) :is(#drawer,#book) :focus{outline:none}
+html.keyboard-nav :is(#drawer,#book) :focus-visible{outline:2px solid #454d35;outline-offset:4px}
+
+.direction-arrow{width:20px;height:20px;vertical-align:middle;flex:none}
+.months button .direction-arrow{display:block;margin:auto}
